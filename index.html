@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Site pessoal: pede aos buscadores para não indexar -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0716">
+  <title>Para a minha lua</title>
+  <!-- Favicon de lua cheia (emoji dentro de um SVG, sem arquivo extra) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%95%3C/text%3E%3C/svg%3E">
+
+  <!-- Fontes: serifada elegante (títulos), sans legível (texto), máquina de escrever (arquivo do caso) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="trancado">
+
+  <!-- Céu estrelado de fundo (desenhado pelo js/app.js) -->
+  <canvas id="ceu" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       PORTAL — tela de entrada com a lua e a palavra secreta
+       ========================================================= -->
+  <div id="portal" class="portal">
+    <div class="portal__conteudo">
+      <div class="lua lua--grande" aria-hidden="true"></div>
+      <h1 class="titulo titulo--portal">Para a minha lua</h1>
+      <p class="portal__convite" id="portal-convite"></p>
+
+      <form id="form-senha" class="form-senha" autocomplete="off" novalidate>
+        <label for="senha" class="sr-only">Palavra secreta</label>
+        <input id="senha" name="senha" type="password" class="campo" placeholder="palavra secreta"
+               autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+        <button type="submit" class="botao">Entrar</button>
+      </form>
+
+      <p id="portal-msg" class="portal__msg" role="status" aria-live="polite"></p>
+      <p id="portal-dica" class="portal__dica" hidden></p>
+    </div>
+    <div class="floresta" aria-hidden="true"></div>
+  </div>
+
+  <!-- =========================================================
+       SITE — só aparece depois da palavra certa
+       ========================================================= -->
+  <div id="site" class="site" hidden>
+
+    <main id="conteudo">
+
+      <!-- 1. CONTADOR -------------------------------------------------- -->
+      <section id="contador" class="secao secao--com-floresta" aria-labelledby="t-contador">
+        <div class="secao__conteudo">
+          <div id="astro" class="astro" aria-hidden="true"></div>
+          <p id="astro-legenda" class="astro__legenda"></p>
+
+          <h2 id="t-contador" class="titulo" tabindex="-1">
+            <span id="contador-titulo"></span>
+            <span id="contador-data" class="titulo__destaque"></span>
+          </h2>
+          <p id="contador-sub" class="subtitulo"></p>
+
+          <div id="contador-juntos" class="contador" role="timer" aria-live="off"></div>
+
+          <div id="bloco-sim" class="bloco-sim" hidden>
+            <h3 id="titulo-sim" class="titulo titulo--menor"></h3>
+            <p id="sim-data" class="subtitulo"></p>
+            <div id="contador-sim" class="contador contador--sim" role="timer" aria-live="off"></div>
+          </div>
+
+          <div class="musicas" data-musicas="contador"></div>
+        </div>
+
+        <!-- Segredo: abacaxi escondido na floresta -->
+        <button class="segredo segredo--abacaxi" type="button" data-segredo="abacaxi" aria-label="Um abacaxi escondido">
+          <span aria-hidden="true">🍍</span>
+        </button>
+        <div class="floresta" aria-hidden="true"></div>
+      </section>
+
+      <!-- 2. ESTRELAS COM FRASES --------------------------------------- -->
+      <section id="estrelas" class="secao" aria-labelledby="t-estrelas">
+        <div class="secao__conteudo">
+          <h2 id="t-estrelas" class="titulo"></h2>
+          <p id="estrelas-instrucao" class="subtitulo"></p>
+
+          <div id="constelacao" class="constelacao">
+            <svg class="constelacao__linhas" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+
+          <div id="frase" class="frase" aria-live="polite">
+            <p id="frase-texto" class="frase__texto"></p>
+          </div>
+          <p id="estrelas-progresso" class="nota"></p>
+
+          <div class="musicas" data-musicas="estrelas"></div>
+        </div>
+      </section>
+
+      <!-- 3. PLAYLIST -------------------------------------------------- -->
+      <section id="playlist" class="secao" aria-labelledby="t-playlist">
+        <div class="secao__conteudo">
+          <div class="lua lua--media" aria-hidden="true"></div>
+          <h2 id="t-playlist" class="titulo"></h2>
+          <p id="playlist-descricao" class="subtitulo"></p>
+
+          <div class="musicas" data-musicas="playlist"></div>
+
+          <a id="link-playlist" class="botao botao--grande" target="_blank" rel="noopener noreferrer"></a>
+          <p class="nota">Se algum player não carregar, o botão acima abre tudo direto no Spotify.</p>
+        </div>
+
+        <!-- Segredo: lacinho roxo com caveirinha (Kuromi/Hello Kitty) -->
+        <button class="segredo segredo--laco" type="button" data-segredo="kuromi" aria-label="Um lacinho escondido">
+          <svg viewBox="0 0 64 40" width="34" height="22" aria-hidden="true">
+            <path d="M32 20 C22 4, 4 2, 4 14 C4 26, 20 30, 32 20 Z" fill="#b77cf0"/>
+            <path d="M32 20 C42 4, 60 2, 60 14 C60 26, 44 30, 32 20 Z" fill="#b77cf0"/>
+            <path d="M32 20 L22 38 L28 37 Z M32 20 L42 38 L36 37 Z" fill="#8a4fd0"/>
+            <circle cx="32" cy="19" r="8" fill="#f3eefc"/>
+            <circle cx="29" cy="18" r="1.8" fill="#1a0f2e"/>
+            <circle cx="35" cy="18" r="1.8" fill="#1a0f2e"/>
+            <path d="M29.5 23 h5" stroke="#1a0f2e" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </section>
+
+      <!-- 4. ARQUIVO DO CASO ------------------------------------------- -->
+      <section id="caso" class="secao" aria-labelledby="t-caso">
+        <div class="secao__conteudo secao__conteudo--largo">
+          <h2 id="t-caso" class="titulo"></h2>
+
+          <article class="pasta">
+            <div class="pasta__aba" id="caso-etiqueta"></div>
+            <div class="pasta__corpo">
+              <span class="carimbo carimbo--confidencial" aria-hidden="true">Confidencial</span>
+              <p id="caso-intro" class="pasta__intro"></p>
+
+              <h3 class="pasta__subtitulo">Evidências</h3>
+              <div id="evidencias" class="evidencias"></div>
+
+              <h3 class="pasta__subtitulo">Linha do tempo</h3>
+              <ol id="linha-do-tempo" class="linha"></ol>
+
+              <div class="padrao">
+                <span class="padrao__marca" aria-hidden="true">20</span>
+                <p id="caso-padrao"></p>
+              </div>
+
+              <span class="carimbo carimbo--aberto" aria-hidden="true">Caso em aberto</span>
+              <div class="musicas musicas--caso" data-musicas="caso"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. A CARTA --------------------------------------------------- -->
+      <section id="carta" class="secao" aria-labelledby="t-carta">
+        <div class="secao__conteudo">
+          <h2 id="t-carta" class="titulo"></h2>
+          <p id="carta-instrucao" class="subtitulo"></p>
+
+          <div class="envelope-area">
+            <button id="envelope" class="envelope" type="button" aria-haspopup="dialog" aria-label="Abrir a carta">
+              <span class="envelope__fundo"></span>
+              <span class="envelope__papel"><span id="envelope-para"></span></span>
+              <span class="envelope__frente"></span>
+              <span class="envelope__aba"></span>
+              <span class="envelope__selo" aria-hidden="true">🌙</span>
+            </button>
+
+            <!-- Segredo: chocolate perto da carta -->
+            <button class="segredo segredo--chocolate" type="button" data-segredo="chocolate" aria-label="Um chocolate escondido">
+              <span aria-hidden="true">🍫</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. O PEDIDO -------------------------------------------------- -->
+      <section id="pedido" class="secao secao--com-floresta" aria-labelledby="t-pedido">
+        <div class="secao__conteudo">
+          <div class="pedido__astros" aria-hidden="true">
+            <span class="astro astro--sol astro--mini"></span>
+            <span class="lua lua--mini"></span>
+          </div>
+
+          <div id="pedido-pergunta">
+            <h2 id="t-pedido" class="titulo titulo--pedido"></h2>
+            <div class="pedido__botoes">
+              <button id="botao-sim" class="botao botao--sim" type="button"></button>
+              <button id="botao-nao" class="botao botao--nao" type="button"></button>
+            </div>
+            <p id="pedido-msg" class="nota" role="status" aria-live="polite"></p>
+          </div>
+
+          <div id="pedido-celebracao" class="celebracao" hidden>
+            <h2 id="celebracao-titulo" class="titulo titulo--pedido" tabindex="-1"></h2>
+            <p id="celebracao-texto" class="subtitulo"></p>
+            <button id="botao-repetir" class="botao" type="button"></button>
+          </div>
+
+          <div class="musicas" data-musicas="pedido"></div>
+        </div>
+        <div class="floresta" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p id="rodape-texto"></p>
+    </footer>
+
+    <!-- Navegação fixa (embaixo) -->
+    <nav class="nav" aria-label="Seções">
+      <a href="#contador" class="nav__item" aria-label="Contador"><span aria-hidden="true">🌕</span><span class="nav__rotulo">Nós</span></a>
+      <a href="#estrelas" class="nav__item" aria-label="Estrelas"><span aria-hidden="true">✨</span><span class="nav__rotulo">Estrelas</span></a>
+      <a href="#playlist" class="nav__item" aria-label="Playlist"><span aria-hidden="true">🎵</span><span class="nav__rotulo">Músicas</span></a>
+      <a href="#caso" class="nav__item" aria-label="Arquivo do caso"><span aria-hidden="true">🗂️</span><span class="nav__rotulo">Caso</span></a>
+      <a href="#carta" class="nav__item" aria-label="A carta"><span aria-hidden="true">✉️</span><span class="nav__rotulo">Carta</span></a>
+      <a href="#pedido" class="nav__item" aria-label="O pedido"><span aria-hidden="true">💜</span><span class="nav__rotulo">Pedido</span></a>
+    </nav>
+  </div>
+
+  <!-- Carta aberta (janela por cima de tudo) -->
+  <div id="carta-modal" class="carta-modal" role="dialog" aria-modal="true" aria-labelledby="carta-saudacao" hidden>
+    <article class="carta-papel">
+      <button id="carta-fechar" class="carta-fechar" type="button">Fechar ✕</button>
+      <h3 id="carta-saudacao" class="carta-papel__saudacao"></h3>
+      <div id="carta-texto" class="carta-papel__texto"></div>
+      <p id="carta-despedida" class="carta-papel__despedida"></p>
+      <p id="carta-assinatura" class="carta-papel__assinatura"></p>
+      <div id="carta-musica" class="carta-papel__musica"></div>
+    </article>
+  </div>
+
+  <!-- Recadinhos (segredos, avisos) -->
+  <div id="recado" class="recado" role="status" aria-live="polite"></div>
+
+  <!-- Chuva de estrelas do "Sim" -->
+  <div id="chuva" class="chuva" aria-hidden="true"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

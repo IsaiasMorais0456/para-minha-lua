@@ -1,0 +1,5 @@
+Música da carta (opcional).
+
+Coloque aqui um arquivo chamado  carta.mp3  e ele começa a tocar quando
+ela tocar no envelope. Se esse arquivo não existir, o site usa o link do
+Spotify escrito em js/config.js > carta > musica > spotify.

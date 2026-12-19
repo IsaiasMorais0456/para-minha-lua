@@ -1,0 +1,10 @@
+Coloque aqui as fotos do casal (as "evidências" do Arquivo do caso).
+
+Os nomes precisam ser iguais aos escritos em js/config.js, em caso > evidencias:
+  evidencia-01.jpg, evidencia-02.jpg, evidencia-03.jpg, evidencia-04.jpg
+
+Dicas:
+- Use JPG em retrato (vertical), de preferência com até ~1200px de altura
+  e menos de 400 KB cada, para o site abrir rápido no celular.
+- Enquanto a foto não existir, o site mostra a moldura "foto em breve".
+- Quer mais fotos? Adicione o arquivo aqui e uma linha nova em evidencias.
